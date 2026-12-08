@@ -17,7 +17,7 @@ export default class UploadVocabs extends Component {
   }
 
   newVocabs = trackedFunction(this, async () => {
-    if (this.importTask.isSuccessful) {
+    if (this.importTask?.isSuccessful) {
       const vocabUris = (await this.importTask.resultsContainers)[0].content;
       await Promise.resolve();
       const vocabs = await Promise.all(
