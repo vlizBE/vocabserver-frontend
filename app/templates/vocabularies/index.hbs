@@ -21,39 +21,37 @@
       <th>Alias</th>
     </Content.header>
     <Content.body as |vocab|>
-      {{#let (await (vocab-is-deleting vocab)) (await (vocab-is-delete-waiting vocab)) as | deleting waiting | }}
+      {{#let (await (vocab-get-delete-progress vocab)) as | deleteProgress | }}
         <td>
-          {{#if (or deleting waiting)}}
+          {{#if deleteProgress.isInProgress}}
             {{vocab.name}}
           {{else}}
             <LinkTo @route='vocabulary' @model={{vocab.id}}>{{vocab.name}}</LinkTo>
           {{/if}}
         </td>
         <td>
-          {{#if deleting}}
-            {{#let (await (vocab-get-deleting-task vocab)) as | task |}}
+          {{#if deleteProgress.isDeleting}}
             {{! `task` is null while we await }}
-              {{#if task}}
-                Deleting <TaskStatus @task={{task}} @onTaskFinished={{this.handleDeleteTaskFinished}} />
-                <BsButton
-                  @type='danger'
-                  @onClick={{fn this.restartTask task}}>
-                  Try Again
-                </BsButton>
-              {{/if}}
-            {{/let}}
-          {{else if waiting}}
-            {{#let (await (vocab-get-delete-waiting-task vocab)) as | task |}}
+            {{#if deleteProgress.deleteTask}}
+              Deleting <TaskStatus @task={{deleteProgress.deleteTask}} @onTaskFinished={{this.handleDeleteTaskFinished}} />
+              <BsButton
+                @type='danger'
+                @onClick={{fn this.restartTask deleteProgress.deleteTask}}>
+                Try Again
+              </BsButton>
+            {{else}}
+              <p>loading delete</p>
+            {{/if}}
+          {{else if deleteProgress.isWaiting}}
             {{! `task` is null while we await }}
-              {{#if task}}
-                Waiting for search <TaskStatus @task={{task}} @onTaskFinished={{this.handleDeleteTaskFinished}} />
-                <BsButton
-                  @type='danger'
-                  @onClick={{fn this.restartTask task}}>
-                  Try Again
-                </BsButton>
-              {{/if}}
-            {{/let}}
+            {{#if deleteProgress.waitTask}}
+              Waiting for search <TaskStatus @task={{deleteProgress.waitTask}} @onTaskFinished={{this.handleDeleteTaskFinished}} />
+              <BsButton
+                @type='danger'
+                @onClick={{fn this.restartTask deleteProgress.waitTask}}>
+                Try Again
+              </BsButton>
+            {{/if}}
           {{else}}
             <ConfirmationButton
               @onConfirm={{fn this.deleteVocab vocab}}
@@ -73,9 +71,9 @@
           {{/if}}
         </td>
         <td>
-          {{#if (not (or deleting waiting))}}
+          {{#unless deleteProgress.isInProgress}}
             <VocabAlias @vocab={{vocab}}/>
-          {{/if}}
+          {{/unless}}
         </td>
       {{/let}}
     </Content.body>
