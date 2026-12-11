@@ -1,12 +1,20 @@
 {{#if this.showModal}}
   <BsModal
-    @onSubmit={{@onConfirm}}
-    @onHidden={{set this 'showModal' false}}
+    @onSubmit={{this.confirm}}
+    @onHidden={{this.hideModal}}
     as |modal|
   >
-    <modal.header>{{yield to='message'}}</modal.header>
+    <modal.header>Confirm {{@confirmBtnTxt}}</modal.header>
+    <modal.body>
+      {{yield to='message'}}
+      {{#if this.error}}
+        <BsAlert @type="danger" @dismissible={{false}}>
+          {{this.error}}
+        </BsAlert>
+      {{/if}}
+    </modal.body>
     <modal.footer>
-      <BsButton 
+      <BsButton
         @onClick={{modal.close}}
       >{{if
           @cancelBtnTxt
