@@ -16,8 +16,6 @@ export default class Job extends Model {
 
   @attr('string') results;
 
-  @attr('string') status;
-
   // @belongsTo('job-error', { async: true, inverse: null }) error;
   @hasMany('task', { async: true, inverse: 'job' }) tasks;
 

@@ -23,10 +23,13 @@
     "test:ember": "ember test"
   },
   "devDependencies": {
+    "@babel/eslint-parser": "^7.28.6",
     "@ember/optional-features": "^2.0.0",
     "@ember/render-modifiers": "^2.0.4",
     "@ember/string": "^3.1.1",
     "@ember/test-helpers": "^2.8.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.4",
     "@glimmer/component": "^1.1.2",
     "@glimmer/tracking": "^1.1.2",
     "babel-eslint": "^10.1.0",
@@ -36,7 +39,7 @@
     "ember-bootstrap": "^5.1.1",
     "ember-bootstrap-icons": "^0.0.1",
     "ember-bootstrap-power-select": "^5.0.0",
-    "ember-cli": "~7.4.0",
+    "ember-cli": "~4.12.3",
     "ember-cli-app-version": "^5.0.0",
     "ember-cli-babel": "^7.26.11",
     "ember-cli-clipboard": "^1.0.0",
@@ -47,7 +50,7 @@
     "ember-cli-terser": "^4.0.2",
     "ember-composable-helpers": "^5.0.0",
     "ember-concurrency": "2.3.4",
-    "ember-data": "4.11.3",
+    "ember-data": "~4.11.3",
     "ember-data-table": "^2.1.0",
     "ember-fetch": "^8.1.2",
     "ember-file-upload": "^9.0.0",
@@ -63,12 +66,13 @@
     "ember-source": "~4.12.0",
     "ember-template-lint": "^4.14.0",
     "ember-truth-helpers": "^3.1.1",
-    "eslint": "^10.7.0",
+    "eslint": "^9.39.4",
     "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-ember": "^11.0.6",
-    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-ember": "^12.7.5",
+    "eslint-plugin-n": "^17.24.0",
     "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-qunit": "^7.3.1",
+    "eslint-plugin-qunit": "^8.2.6",
+    "globals": "^17.15.0",
     "loader.js": "^4.7.0",
     "npm-run-all": "^4.1.5",
     "prettier": "^2.7.1",
@@ -92,5 +96,10 @@
     "ember-resources": "^5.6.3",
     "ember-unused-components": "^1.2.0",
     "vocab-search-search-bar": "github:vlizBE/vocabserver-webcomponent#4b4f1e53de4ec4d35852603c8a4de1a2fbc0c14d"
+   },
+  "overrides": {
+    "ember-cli-clipboard": {
+      "ember-modifier": "^3.2.7"
+    }
   }
 }

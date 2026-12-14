@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 export default {
   FORMAT_OPTIONS: {
     JSONLD: { label: 'JSON-LD', value: 'https://www.w3.org/ns/formats/data/JSON-LD' },

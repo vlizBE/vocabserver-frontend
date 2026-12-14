@@ -15,7 +15,7 @@ export default class VocabAliasComponent extends Component {
     try {
       new URL(string);
       return true;
-    } catch (err) {
+    } catch (_err) {
       return false;
     }
   }
