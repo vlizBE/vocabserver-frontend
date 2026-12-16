@@ -12,7 +12,7 @@ export default class FilterCountOutputModel extends Model {
   @attr('string') warning;
   @attr('string') error;
 
-  @belongsTo('dataset', {inverse: 'filterCountOutputs'}) dataset;
+  @belongsTo('dataset', { inverse: 'filterCountOutputs', async: true }) dataset;
 
   get status() {
     if (this.error || !this.valid) {

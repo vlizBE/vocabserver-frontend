@@ -1,26 +1,26 @@
 import Model, { attr, belongsTo, hasMany } from '@ember-data/model';
 
 export default class Dataset extends Model {
-  @attr uri;
+  @attr('string') uri;
 
-  @attr title;
-  @attr downloadPage;
-  @attr modified;
-  @attr format;
+  @attr('string') title;
+  @attr('string') downloadPage;
+  @attr('string') modified;
+  @attr('string') format;
   @attr('number') maxRequests;
 
-  @hasMany('file') dataDumps;
-  @belongsTo('dataset-type') type;
+  @hasMany('file', { async: true }) dataDumps;
+  @belongsTo('dataset-type', { async: true }) type;
 
-  @attr property;
-  @attr class;
-  @attr entities;
+  @attr('string') property;
+  @attr('string') class;
+  @attr('string') entities;
 
-  @hasMany('dataset', { inverse: null }) classes;
-  @hasMany('dataset', { inverse: null }) properties;
+  @hasMany('dataset', { inverse: null, async: true }) classes;
+  @hasMany('dataset', { inverse: null }, { async: true }) properties;
 
-  @hasMany('filter-count-input', {inverse: 'dataset'}) filterCountInputs;
-  @hasMany('filter-count-output', {inverse: 'dataset'}) filterCountOutputs;
+  @hasMany('filter-count-input', {inverse: 'dataset'}, { async: true }) filterCountInputs;
+  @hasMany('filter-count-output', {inverse: 'dataset'}, { async: true }) filterCountOutputs;
 
-  @belongsTo('vocabulary') vocabulary;
+  @belongsTo('vocabulary', { async: true }) vocabulary;
 }

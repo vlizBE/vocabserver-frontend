@@ -26,7 +26,7 @@ async function muSearch(index, page, size, sort, filter, dataMapping) {
     Object.entries({
       'page[size]': size,
       'page[number]': page,
-      // eslint-disable-next-line camelcase
+      // // eslint-disable-next-line camelcase
       // collapse_uuids: 't',
     })
   );

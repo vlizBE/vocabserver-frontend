@@ -48,7 +48,7 @@
               Waiting for search <TaskStatus @task={{deleteProgress.waitTask}} @onTaskFinished={{this.handleDeleteTaskFinished}} />
               <BsButton
                 @type='danger'
-                @onClick={{fn this.restartTask deleteProgress.waitTask}}>
+                @onClick={{fn this.restartTask deleteProgress.deleteTask}}>
                 Try Again
               </BsButton>
             {{/if}}

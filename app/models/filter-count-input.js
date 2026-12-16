@@ -10,5 +10,5 @@ export default class FilterCountInputModel extends Model {
   @attr('string') sourcePathString;
   @attr('string') sourceFilter;
 
-  @belongsTo('dataset', {inverse: 'filterCountInputs'}) dataset;
+  @belongsTo('dataset', { inverse: 'filterCountInputs', async: true }) dataset;
 }
